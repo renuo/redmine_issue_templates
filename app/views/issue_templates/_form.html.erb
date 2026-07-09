@@ -1,0 +1,18 @@
+<%= error_messages_for "issue_template" %>
+
+<div class="box tabular">
+  <p>
+    <% if @issue_template.new_record? %>
+      <%= f.select :tracker_id,
+                   (@project.trackers - @project.issue_templates.map(&:tracker)).collect { |t| [t.name, t.id] },
+                   include_blank: false, required: true %>
+    <% else %>
+      <label><%= l(:field_tracker) %></label>
+      <%= @issue_template.tracker.name %>
+    <% end %>
+  </p>
+  <p>
+    <%= f.text_area :content, cols: 60, rows: 15, class: "wiki-edit", required: true %>
+  </p>
+  <%= wikitoolbar_for "issue_template_content" %>
+</div>

@@ -1,0 +1,8 @@
+<h2><%= @issue_template.tracker.name %></h2>
+
+<%= labelled_form_for @issue_template, as: :issue_template,
+                      url: project_issue_template_path(@project, @issue_template),
+                      html: { method: :put } do |f| %>
+  <%= render partial: "form", locals: { f: f } %>
+  <%= submit_tag l(:button_save) %>
+<% end %>
