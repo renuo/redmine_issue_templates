@@ -4,4 +4,5 @@
                       url: project_issue_templates_path(@project) do |f| %>
   <%= render partial: "form", locals: { f: f } %>
   <%= submit_tag l(:button_create) %>
+  <%= link_to l(:button_cancel), settings_project_path(@project, tab: "issue_templates") %>
 <% end %>

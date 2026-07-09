@@ -38,6 +38,7 @@ class IssueTemplatesControllerTest < Redmine::ControllerTest
 
     assert_response :success
     assert_select "select#issue_template_tracker_id"
+    assert_select "a", text: "Cancel", href: "/projects/#{@project.identifier}/settings/issue_templates"
   end
 
   def test_create_saves_template
