@@ -1,0 +1,30 @@
+<% issue_templates = @project.issue_templates.includes(:tracker).sort_by { |it| it.tracker.position } %>
+<% remaining_trackers = @project.trackers - issue_templates.map(&:tracker) %>
+
+<p>
+  <%= link_to sprite_icon("add", l(:label_issue_template_new)), new_project_issue_template_path(@project),
+              class: "icon icon-add" if remaining_trackers.any? %>
+</p>
+
+<% if issue_templates.any? %>
+<table class="list">
+  <thead><tr>
+    <th><%= l(:field_tracker) %></th>
+    <th></th>
+  </tr></thead>
+  <tbody>
+    <% issue_templates.each do |issue_template| %>
+    <tr>
+      <td class="name"><%= issue_template.tracker.name %></td>
+      <td class="buttons">
+        <%= link_to sprite_icon("edit", l(:button_edit)), edit_project_issue_template_path(@project, issue_template),
+                    class: "icon icon-edit" %>
+        <%= delete_link project_issue_template_path(@project, issue_template) %>
+      </td>
+    </tr>
+    <% end %>
+  </tbody>
+</table>
+<% else %>
+<p class="nodata"><%= l(:label_no_data) %></p>
+<% end %>
